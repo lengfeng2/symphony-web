@@ -224,10 +224,6 @@ const pageTitle = computed(() => {
   return '全部帖子'
 })
 
-watch(() => route.query, () => {
-  loadPosts()
-}, { immediate: true })
-
 const loadPosts = async () => {
   loading.value = true
   try {
@@ -263,6 +259,10 @@ const loadPosts = async () => {
     loading.value = false
   }
 }
+
+watch(() => route.query, () => {
+  loadPosts()
+}, { immediate: true })
 
 const getTagType = (type) => {
   const types = {
